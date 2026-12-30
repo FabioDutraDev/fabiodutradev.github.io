@@ -1,9 +1,31 @@
+/* cores do modo claro */
 :root {
+    color-scheme: light;
     --fundo: #f3f6fb;
+    --cartao: #fff;
     --texto: #111a33;
-    --azul: #2447d8;
-    --amarelo: #ffcf33;
     --cinza: #52607d;
+    --borda: #c9d2e6;
+    --borda-campo: #8d9abb;
+    --azul: #2447d8;
+    --link: #2447d8;
+    --amarelo: #ffcf33;
+    --sobre-amarelo: #111a33;
+    --ondas: url("imagens/ondas.svg");
+}
+
+/* cores do modo escuro */
+:root[data-tema="escuro"] {
+    color-scheme: dark;
+    --fundo: #0e1529;
+    --cartao: #172040;
+    --texto: #e8edf9;
+    --cinza: #a9b5d1;
+    --borda: #2f3b63;
+    --borda-campo: #6f7fab;
+    --azul: #1d3ab5;
+    --link: #a3b6ff;
+    --ondas: url("imagens/ondas-escuro.svg");
 }
 
 * {
@@ -62,8 +84,19 @@ nav {
     gap: 20px;
 }
 
+.tema {
+    padding: 2px 12px;
+    background: none;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    color: inherit;
+    font: inherit;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
 .capa {
-    background: var(--azul) url("imagens/ondas.svg") center bottom / max(100%, 900px) 100% no-repeat;
+    background: var(--azul) var(--ondas) center bottom / max(100%, 900px) 100% no-repeat;
     color: #fff;
     padding-top: 80px;
     padding-bottom: 136px;
@@ -84,7 +117,7 @@ h1 {
 .botao {
     display: inline-block;
     background: var(--amarelo);
-    color: var(--texto);
+    color: var(--sobre-amarelo);
     border: 0;
     border-radius: 4px;
     padding: 14px 26px;
@@ -151,8 +184,8 @@ h2 {
 
 .projeto {
     padding: 24px;
-    background: #fff;
-    border: 1px solid #c9d2e6;
+    background: var(--cartao);
+    border: 1px solid var(--borda);
     border-radius: 4px;
 }
 
@@ -166,6 +199,7 @@ h2 {
     padding: 2px 10px;
     background: var(--amarelo);
     border-radius: 4px;
+    color: var(--sobre-amarelo);
     font-size: .9rem;
     font-weight: 600;
 }
@@ -173,7 +207,7 @@ h2 {
 .projeto a {
     display: inline-block;
     margin-top: 14px;
-    color: var(--azul);
+    color: var(--link);
     font-weight: 600;
 }
 
@@ -198,7 +232,7 @@ h2 {
     height: 24px;
     border-radius: 50%;
     background: var(--amarelo);
-    border: 4px solid var(--azul);
+    border: 4px solid var(--link);
 }
 
 /* linha: vai do centro de uma bolinha ao centro da próxima */
@@ -209,7 +243,7 @@ h2 {
     top: 14px;
     width: 4px;
     height: 100%;
-    background: var(--azul);
+    background: var(--link);
 }
 
 time,
@@ -223,7 +257,7 @@ dl div {
     grid-template-columns: 220px 1fr;
     gap: 4px 24px;
     padding: 18px 0;
-    border-top: 1px solid #c9d2e6;
+    border-top: 1px solid var(--borda);
 }
 
 dt {
@@ -246,8 +280,10 @@ textarea {
     width: 100%;
     margin-bottom: 18px;
     padding: 12px;
-    border: 1px solid #8d9abb;
+    background: var(--cartao);
+    border: 1px solid var(--borda-campo);
     border-radius: 4px;
+    color: inherit;
     font: inherit;
 }
 
@@ -269,7 +305,7 @@ textarea {
 
 .canais li {
     padding: 14px 0;
-    border-top: 1px solid #c9d2e6;
+    border-top: 1px solid var(--borda);
 }
 
 .canal {
@@ -280,7 +316,7 @@ textarea {
 .canais a {
     display: inline-block;
     padding: 4px 0;
-    color: var(--azul);
+    color: var(--link);
     overflow-wrap: anywhere;
 }
 
@@ -303,6 +339,8 @@ footer {
 
 @media (max-width: 600px) {
     nav {
+        order: 1;
+        width: 100%;
         gap: 4px 12px;
         font-size: .9rem;
     }
