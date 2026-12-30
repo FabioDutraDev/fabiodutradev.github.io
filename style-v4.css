@@ -1,0 +1,318 @@
+:root {
+    --fundo: #f3f6fb;
+    --texto: #111a33;
+    --azul: #2447d8;
+    --amarelo: #ffcf33;
+    --cinza: #52607d;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--fundo);
+    color: var(--texto);
+    font: 17px/1.6 "Instrument Sans", system-ui, sans-serif;
+}
+
+a {
+    color: inherit;
+}
+
+h1,
+h2,
+h3,
+.marca {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+.topo,
+section,
+footer {
+    padding-left: max(20px, calc((100% - 960px) / 2));
+    padding-right: max(20px, calc((100% - 960px) / 2));
+}
+
+.topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    background: var(--azul);
+    color: #fff;
+}
+
+.marca {
+    font-weight: 800;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.capa {
+    background: var(--azul) url("imagens/ondas.svg") center bottom / max(100%, 900px) 100% no-repeat;
+    color: #fff;
+    padding-top: 80px;
+    padding-bottom: 136px;
+}
+
+h1 {
+    font-size: clamp(3.5rem, 13vw, 8.5rem);
+    line-height: .95;
+    letter-spacing: -.03em;
+    margin-bottom: 28px;
+}
+
+.capa p {
+    max-width: 34em;
+    margin-bottom: 28px;
+}
+
+.botao {
+    display: inline-block;
+    background: var(--amarelo);
+    color: var(--texto);
+    border: 0;
+    border-radius: 4px;
+    padding: 14px 26px;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+section:not(.capa) {
+    padding-top: 72px;
+    padding-bottom: 16px;
+}
+
+h2 {
+    font-size: 2.4rem;
+    margin-bottom: 28px;
+}
+
+.projetos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    list-style: none;
+}
+
+.projetos h3 {
+    font-size: 1.4rem;
+    line-height: 1.25;
+    margin-bottom: 8px;
+}
+
+.projetos p {
+    color: var(--cinza);
+}
+
+.destaque {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 32px;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.miniatura {
+    display: flex;
+    align-items: center;
+    aspect-ratio: 16 / 10;
+    padding: 0 9%;
+    background: var(--azul);
+    border-bottom: 8px solid var(--amarelo);
+    border-radius: 4px;
+    color: #fff;
+    font: 800 clamp(2.4rem, 6vw, 4rem)/.95 "Bricolage Grotesque", system-ui, sans-serif;
+    letter-spacing: -.03em;
+}
+
+.projetos .tecnologias {
+    margin-top: 14px;
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.projeto {
+    padding: 24px;
+    background: #fff;
+    border: 1px solid #c9d2e6;
+    border-radius: 4px;
+}
+
+.largo {
+    grid-column: 1 / -1;
+}
+
+.selo {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 2px 10px;
+    background: var(--amarelo);
+    border-radius: 4px;
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.projeto a {
+    display: inline-block;
+    margin-top: 14px;
+    color: var(--azul);
+    font-weight: 600;
+}
+
+.linha {
+    list-style: none;
+}
+
+.linha li {
+    position: relative;
+    padding: 0 0 36px 44px;
+}
+
+/* bolinha */
+.linha li::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 2px;
+    box-sizing: border-box;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--amarelo);
+    border: 4px solid var(--azul);
+}
+
+/* linha: vai do centro de uma bolinha ao centro da próxima */
+.linha li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: 14px;
+    width: 4px;
+    height: 100%;
+    background: var(--azul);
+}
+
+time,
+.linha p,
+#contato p {
+    color: var(--cinza);
+}
+
+dl div {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 4px 24px;
+    padding: 18px 0;
+    border-top: 1px solid #c9d2e6;
+}
+
+dt {
+    font-weight: 600;
+}
+
+form {
+    max-width: 560px;
+    margin-top: 24px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input,
+textarea {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 12px;
+    border: 1px solid #8d9abb;
+    border-radius: 4px;
+    font: inherit;
+}
+
+.contato-grade {
+    display: grid;
+    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    gap: 48px 64px;
+}
+
+.contato-grade h3 {
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+.canais {
+    list-style: none;
+}
+
+.canais li {
+    padding: 14px 0;
+    border-top: 1px solid #c9d2e6;
+}
+
+.canal {
+    display: block;
+    font-weight: 600;
+}
+
+.canais a {
+    display: inline-block;
+    padding: 4px 0;
+    color: var(--azul);
+    overflow-wrap: anywhere;
+}
+
+:focus-visible {
+    outline: 3px solid var(--amarelo);
+    outline-offset: 2px;
+}
+
+footer {
+    padding-top: 48px;
+    padding-bottom: 32px;
+    color: var(--cinza);
+}
+
+@media (max-width: 800px) {
+    .contato-grade {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        gap: 4px 12px;
+        font-size: .9rem;
+    }
+
+    .projetos,
+    .destaque {
+        grid-template-columns: 1fr;
+    }
+
+    dl div {
+        grid-template-columns: 1fr;
+    }
+}
